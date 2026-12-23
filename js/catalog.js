@@ -1,0 +1,5 @@
+const STATUSES=['VF Available','FR Release / Check','Dub Pending','Subtitles Only'];
+export function filterMovies(movies,{query='',status='all',genre='all',sort='newest'}={}){const q=query.trim().toLowerCase();return movies.filter(m=>(!q||`${m.title} ${m.original_title||''}`.toLowerCase().includes(q))&&(status==='all'||m.dubStatus===status)&&(genre==='all'||m.genre===genre)).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='oldest'?(a.release_date||'').localeCompare(b.release_date||''):(b.release_date||'').localeCompare(a.release_date||''));}
+export function getGenres(movies){return [...new Set(movies.map(m=>m.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+export function getDubLabel(movie){return STATUSES.includes(movie.dubStatus)?movie.dubStatus:'Dub Pending';}
+export function isEmbeddableUrl(value){try{const host=new URL(value).hostname.toLowerCase();return host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be'||host==='vimeo.com'||host.endsWith('.vimeo.com');}catch{return false;}}

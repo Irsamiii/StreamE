@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202326"><title>VF Cinema — French Dub Movie Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top" aria-label="VF Cinema home"><span class="brand-mark">VF</span><span>cinéma<span class="brand-dot">.</span></span></a><nav><a class="nav-active" href="#catalog">Discover</a><a href="#watchlist">My watchlist <span id="watchlist-count" class="count">0</span></a></nav><button id="sync-button" class="button button-muted" type="button"><span aria-hidden="true">↻</span> Sync new releases</button></header>
+  <main id="top">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT FILM, EN FRANÇAIS</p><h1>Every story.<br><em>In your language.</em></h1><p class="hero-description">A curated movie catalog focused on French dubbed audio. Discover what’s new, check the dub status, and add a legal trailer or embed when you find one.</p><a class="button button-primary" href="#catalog">Explore the catalog <span aria-hidden="true">↘</span></a></div><div class="hero-art" aria-hidden="true"><div class="art-frame"><span class="art-kicker">UNE SOIRÉE<br>AU CINÉMA</span><span class="art-title">LES<br>GRANDES<br>HISTOIRES</span><span class="art-caption">CHOISIES POUR VOUS · VF</span></div><div class="art-side">FRENCH AUDIO · CURATED FILMS · 01 / 04</div></div></section>
+    <section class="catalog-section" id="catalog"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your next film<span class="brand-dot">.</span></h2></div><span id="catalog-total" class="total-label"></span></div>
+      <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search titles…" autocomplete="off" aria-label="Search movies"></label><label class="select-wrap"><span class="sr-only">Filter by dub status</span><select id="status-filter"><option value="all">All dub statuses</option><option value="VF Available">VF available</option><option value="FR Release / Check">FR release / check</option><option value="Dub Pending">Dub pending</option><option value="Subtitles Only">Subtitles only</option></select></label><label class="select-wrap"><span class="sr-only">Filter by genre</span><select id="genre-filter"><option value="all">All genres</option></select></label><label class="select-wrap sort-wrap"><span class="sr-only">Sort movies</span><select id="sort-select"><option value="newest">Release date · newest</option><option value="oldest">Release date · oldest</option><option value="title">Title · A–Z</option></select></label></div>
+      <div class="status-legend"><span><i class="dot dot-vf"></i> VF available</span><span><i class="dot dot-pending"></i> Dub pending</span><span><i class="dot dot-sub"></i> Subtitles only</span><span class="legend-note">Dub status is informational; verify with the linked provider.</span></div>
+      <div id="movie-grid" class="movie-grid" aria-live="polite"></div><div id="empty-state" class="empty-state" hidden><span class="empty-icon">⌕</span><h3>No films found</h3><p>Try another title or adjust your filters.</p><button id="clear-filters" class="text-button" type="button">Clear filters</button></div>
+    </section>
+    <section id="watchlist" class="watchlist-section"><div><p class="eyebrow">SAVE FOR LATER</p><h2>Your watchlist<span class="brand-dot">.</span></h2></div><p class="watchlist-hint">Saved on this device</p><div id="watchlist-grid" class="movie-grid watchlist-grid"></div><div id="watchlist-empty" class="watchlist-empty">Your watchlist is waiting for its first film. Save a title with the bookmark icon.</div></section>
+    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">VF</span><span>cinéma<span class="brand-dot">.</span></span></a><p>A discovery catalog for French dub fans. Viewing links are supplied by you and open from their source. This site does not host or distribute movie files.</p><span class="footer-note">Built for movie nights, en français.</span></footer>
+  </main>
+  <dialog id="movie-modal" class="movie-modal" aria-labelledby="modal-title"><button id="modal-close" class="modal-close" aria-label="Close details" type="button">×</button><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body></html>
