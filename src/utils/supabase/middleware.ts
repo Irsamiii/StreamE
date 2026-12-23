@@ -1,10 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { env } from "../env";
+import { env, hasSupabaseConfig } from "../env";
 
 const PROTECTED_PATHS = env.PROTECTED_PATHS?.split(",") ?? [];
 
 export async function updateSession(request: NextRequest) {
+  if (!hasSupabaseConfig) return NextResponse.next({ request });
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

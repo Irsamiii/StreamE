@@ -56,13 +56,21 @@ cd cinextma
 bun install
 ```
 
-3. Start the development server:
+3. Create `.env.local` from `.env.local.example` and fill in the required credentials:
+
+```powershell
+Copy-Item .env.local.example .env.local
+```
+
+Set `SUPABASE_SERVICE_ROLE_KEY`, `TMDB_ACCESS_TOKEN`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to valid values from your Supabase project and TMDB account to use those services. The development server can start without them, but authentication, saved user data, and movie/TV data require their respective credentials. CAPTCHA and avatar settings are optional; leave them blank to disable those features. Do not commit `.env.local`.
+
+4. Start the development server:
 
 ```
 bun dev
 ```
 
-4. Open your browser and visit `http://localhost:3000` to access the CINEXTMA application.
+5. Open your browser and visit `http://localhost:3000` to access the CINEXTMA application.
 
 ## Contributing
 

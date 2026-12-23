@@ -76,6 +76,13 @@ const notFound = () =>
   Response.json({ success: false, status_message: "Not found" }, { status: 404 });
 
 export const GET = async (request: NextRequest, ctx: RouteContext<"/api/tmdb/[...path]">) => {
+  if (!env.TMDB_ACCESS_TOKEN) {
+    return Response.json(
+      { success: false, status_message: "TMDB is not configured. Set TMDB_ACCESS_TOKEN in .env.local." },
+      { status: 503 },
+    );
+  }
+
   // block other sites from using this route (only checked on CDN cache misses)
   const fetchSite = request.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin") {

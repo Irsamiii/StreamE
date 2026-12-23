@@ -6,6 +6,7 @@ import { createClient } from "@/utils/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { queryClient } from "@/app/providers";
 import { addToast } from "@heroui/react";
+import { hasSupabaseConfig } from "@/utils/env";
 
 type AuthUserData = User & {
   username: string;
@@ -55,16 +56,18 @@ const fetchUser = async (): Promise<AuthUserData | null> => {
 };
 
 const useSupabaseUser = () => {
-  const supabase = createClient();
-
   const query = useQuery({
     queryKey: ["supabase-user"],
     queryFn: fetchUser,
     staleTime: 1000 * 60 * 5, // 5 minutes
     refetchOnWindowFocus: false,
+    enabled: hasSupabaseConfig,
   });
 
   useEffect(() => {
+    if (!hasSupabaseConfig) return;
+
+    const supabase = createClient();
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async () => {
@@ -74,7 +77,7 @@ const useSupabaseUser = () => {
     return () => {
       subscription.unsubscribe();
     };
-  }, [supabase, queryClient]);
+  }, []);
 
   return query;
 };

@@ -5,8 +5,6 @@ import { TMDB } from "tmdb-ts";
 
 const token = env.TMDB_ACCESS_TOKEN;
 
-if (isEmpty(token)) {
-  throw new Error("TMDB_ACCESS_TOKEN is not defined");
-}
+if (isEmpty(token)) console.warn("TMDB is not configured. Set TMDB_ACCESS_TOKEN in .env.local.");
 
 export const tmdb = new TMDB(token);

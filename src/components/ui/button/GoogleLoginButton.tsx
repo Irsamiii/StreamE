@@ -1,7 +1,6 @@
 "use client";
 
 import { Google } from "@/utils/icons";
-import { createClient } from "@/utils/supabase/client";
 import { addToast, Button } from "@heroui/react";
 import { useCallback } from "react";
 
@@ -9,8 +8,6 @@ type GoogleLoginButtonProps = Omit<
   React.ComponentProps<typeof Button>,
   "children" | "startContent" | "onPress"
 >;
-
-const supabase = createClient();
 
 const GoogleLoginButton: React.FC<GoogleLoginButtonProps> = ({ variant = "faded", ...props }) => {
   const handleGoogleLogin = useCallback(async () => {
